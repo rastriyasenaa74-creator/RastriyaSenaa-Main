@@ -64,11 +64,12 @@ button{border:0;background:#e21b23;color:#fff;padding:13px 20px;border-radius:8p
 
 <div id="cardArea">
 <div class="mcard print-area"><div class="head"><div class="brand"><img src="logo.png" alt="logo"><div><h1>RastriyaSenaa</h1><p>मानव जन कल्याण समिति</p></div></div><div class="tag">MEMBERSHIP IDENTITY CARD</div></div><div class="photo" id="photo">MEMBER<br>PHOTO</div><div class="body"><img class="mark" src="logo.png" alt=""><div class="name" id="name"></div><div class="post" id="post"></div><div class="id" id="memberIdOut"></div><dl><dt>Father Name</dt><dd id="father"></dd><dt>State</dt><dd id="state"></dd><dt>Mandal</dt><dd id="mandalOut"></dd><dt>District</dt><dd id="district"></dd><dt>Mobile</dt><dd id="mobileOut"></dd></dl></div><div class="tri"></div><div class="foot">JAI BHIM · JAI SAMVIDHAN</div></div>
-<div class="actions"><button type="button" onclick="window.print()">PRINT / SAVE PDF</button><button type="button" class="black" onclick="location.reload()">LOGOUT</button></div>
+<div class="actions"><button type="button" onclick="window.print()">PRINT</button><button type="button" onclick="downloadCard(document.querySelector('.mcard'),this)">DOWNLOAD</button><button type="button" class="black" onclick="location.reload()">LOGOUT</button></div>
 </div>
 </div>
 </div>
 
+<script src="idcard.js"></script>
 <script>
 /* Google Apps Script Web App */
 const API_URL="https://script.google.com/macros/s/AKfycbzz4mI4hYFRzBN7R6p95GQVwzeX_qhWwhByIhOsT_n9ZiG5m4rGqQvDHs8fhgKeEcuI2g/exec";
