@@ -1,1 +1,8 @@
-
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "in.rastriyasenaa.twa",
+    "sha256_cert_fingerprints": ["E1:04:00:42:61:B6:3E:3E:62:5E:02:E4:04:81:14:E0:F8:65:0F:39:56:83:08:1B:C7:68:AB:65:7B:6D:CC:B9"]
+  }
+}]
