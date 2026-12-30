@@ -28,7 +28,7 @@ button{border:0;background:#e21b23;color:#fff;padding:13px 20px;border-radius:8p
 <div class="box">
 <h1>Member Login</h1>
 <div class="sub">Approved members can access their Digital Membership ID Card.</div>
-<nav class="login-tabs" style="display:flex;gap:8px;margin-bottom:18px"><a href="login.html" style="flex:1;text-align:center;padding:12px;border-radius:8px;font-weight:700;text-decoration:none;background:#b91c1c;color:#fff">Member Login</a><a href="admin.html" style="flex:1;text-align:center;padding:12px;border-radius:8px;font-weight:700;text-decoration:none;background:#eee;color:#222">Admin Login</a></nav>
+<nav class="login-tabs" style="display:flex;gap:8px;margin-bottom:18px"><a href="login.html" style="flex:1;text-align:center;padding:12px;border-radius:8px;font-weight:700;text-decoration:none;background:#e31b23;color:#fff">Member Login</a><a href="admin.html" style="flex:1;text-align:center;padding:12px;border-radius:8px;font-weight:700;text-decoration:none;background:#eee;color:#222">Admin Login</a></nav>
 <form id="loginForm">
 <div class="grid">
 <div class="field"><label>Member ID *</label><input name="memberId" required></div>
@@ -212,6 +212,22 @@ document.getElementById("loginForm").addEventListener("submit",async function(e)
     msg.textContent="Server connection error. Google Apps Script /exec URL check karo.";
   }
 });
+</script>
+<script>
+/* refresh par login bana rahe (app/tab band karne par hat jata hai) */
+(function(){
+  var KEY="rsMember",form=document.getElementById("loginForm"),box=document.getElementById("cardArea"),F=["memberId","mobile"],typed=null;
+  form.addEventListener("submit",function(){typed=F.map(function(n){return form.elements[n].value})},true);
+  new MutationObserver(function(){
+    if(box.style.display==="block"&&typed){try{sessionStorage.setItem(KEY,JSON.stringify(typed))}catch(e){}}
+  }).observe(box,{attributes:true,attributeFilter:["style"]});
+  document.addEventListener("click",function(e){
+    if(e.target.closest(".actions button.black")){typed=null;try{sessionStorage.removeItem(KEY)}catch(x){}}
+  },true);
+  window.addEventListener("load",function(){
+    try{var v=JSON.parse(sessionStorage.getItem(KEY));if(!v)return;F.forEach(function(n,i){form.elements[n].value=v[i]});form.requestSubmit()}catch(e){}
+  });
+})();
 </script>
 </body>
 </html>
