@@ -3271,8 +3271,8 @@ function downloadMemberIdCard(app) {
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>RastriyaSenaa ID Card - ${esc(app.memberId)}</title><style>
 *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#eee;margin:0;padding:20px;color:#141414}
-.card{width:340px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 10px 30px #0003;border:1px solid #0a1f55}
-.head{position:relative;height:158px;background:#0a1f55;color:#fff;text-align:center;padding-top:14px}
+.card{width:340px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 10px 30px #0003;border:1px solid #0145ab}
+.head{position:relative;height:158px;background:#0145ab;color:#fff;text-align:center;padding-top:14px}
 .head:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-34px;height:68px;background:#e31b23;border-radius:50%;border-top:4px solid #f4bd22}
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}
 .brand img{width:54px;height:54px}.brand h1{font-size:20px;margin:0}.brand p{font-size:11px;margin:3px 0 0;color:#f4bd22}
@@ -3287,7 +3287,7 @@ body{font-family:Arial,sans-serif;background:#eee;margin:0;padding:20px;color:#1
 dl{display:grid;grid-template-columns:100px 1fr;gap:6px 8px;text-align:left;font-size:12px;margin:12px 0 0}
 dt{color:#777;font-weight:700}dd{margin:0;font-weight:700}
 .tri{height:7px;background:linear-gradient(90deg,#ff9933 33%,#fff 33% 66%,#138808 66%)}
-.foot{background:#0a1f55;color:#fff;text-align:center;padding:12px;font-weight:700;font-size:12px;letter-spacing:1px}
+.foot{background:#0145ab;color:#fff;text-align:center;padding:12px;font-weight:700;font-size:12px;letter-spacing:1px}
 .tools{text-align:center;margin:14px}.tools button{padding:10px 18px;border:0;border-radius:6px;background:#e31b23;color:#fff;font-weight:bold}
 @page{size:A4 portrait;margin:15mm}@media print{body{background:#fff;padding:0}.card{box-shadow:none}.tools{display:none}}
 </style></head><body><div class="card"><div class="head"><div class="brand"><img src="${esc(new URL('logo.png',location.href).href)}" alt="logo"><div><h1>RastriyaSenaa</h1><p>मानव जन कल्याण समिति</p></div></div><div class="tag">MEMBERSHIP IDENTITY CARD</div></div>${photoMarkup}<div class="body"><img class="mark" src="${esc(new URL('logo.png',location.href).href)}" alt=""><div class="name">${esc(app.name || "Member")}</div><div class="post">${esc(app.post || "सदस्य")}</div><div class="id">${esc(app.memberId || "—")}</div><dl><dt>Father Name</dt><dd>${esc(app.fatherName || "—")}</dd><dt>State</dt><dd>${esc(app.state || "—")}</dd><dt>Mandal</dt><dd>${esc(app.mandal || "—")}</dd><dt>District</dt><dd>${esc(app.district || "—")}</dd><dt>Mobile</dt><dd>${esc(app.mobile || "—")}</dd></dl></div><div class="tri"></div><div class="foot">JAI BHIM · JAI SAMVIDHAN</div></div><div class="tools"><button onclick="window.print()">Print</button> <button onclick="downloadCard(document.querySelector('.card'),this)">Download</button></div><script src="${new URL('idcard.js',location.href).href}"><\/script></body></html>`);
