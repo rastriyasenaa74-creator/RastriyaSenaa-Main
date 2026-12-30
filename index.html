@@ -16,9 +16,17 @@
 
 <link rel="stylesheet" href="styles.css">
 
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e31b23">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 </head>
 
 <body>
+<div id="splash" style="display:none;position:fixed;inset:0;z-index:9999;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center">
+<img src="logo.png" alt="RastriyaSenaa" style="width:min(70vw,300px)">
+<strong style="font-size:22px;color:#e31b23">Jai Bhim · Jai Samvidhan</strong>
+</div>
+<script>(function(){var app=matchMedia("(display-mode: standalone)").matches||document.referrer.indexOf("android-app://")===0;if(!app||sessionStorage.getItem("splash"))return;sessionStorage.setItem("splash","1");var s=document.getElementById("splash");s.style.display="flex";setTimeout(function(){s.remove()},2500)})();</script>
 <header></header>
 <main>
 <section class="hero">
