@@ -22,7 +22,7 @@ function downloadCard(card, btn) {
     if (ph && !photo) { alert("Photo download mein nahi aa paayi. Print button dabakar 'Save as PDF' chunein."); return; }
     var W = 340, H = 540, c = document.createElement("canvas"), x = c.getContext("2d");
     c.width = W * 3; c.height = H * 3; x.scale(3, 3);
-    var BLUE = "#0a1f55", RED = "#e31b23", GOLD = "#f4bd22";
+    var BLUE = "#0145ab", RED = "#e31b23", GOLD = "#f4bd22";
     function box(a, b, w, h, col) { x.fillStyle = col; x.fillRect(a, b, w, h); }
     function t(s, a, b, size, col, weight, align, max) {
       x.fillStyle = col; x.textAlign = align || "center";
