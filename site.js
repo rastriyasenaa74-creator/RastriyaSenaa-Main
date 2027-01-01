@@ -147,3 +147,6 @@ loadHomeCounts
 loadHomeCounts();
 
 }
+
+/* app ka bottom tab bar */
+document.head.appendChild(Object.assign(document.createElement("script"),{src:"appnav.js"}));
