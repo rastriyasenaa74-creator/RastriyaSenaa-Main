@@ -231,6 +231,7 @@ main,main .section,main .container{background:transparent!important;color:#1a1a1
   </select>
 </div>
 
+<div id="xlButtons" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px"><strong>Excel Download:</strong><button type="button" class="btn" data-xl="APPROVED">⬇ Approved</button><button type="button" class="btn" data-xl="PENDING">⬇ Pending</button><button type="button" class="btn" data-xl="REJECTED">⬇ Rejected</button><button type="button" class="btn" data-xl="">⬇ All Members</button></div>
 <div class="tablewrap">
 <table class="table">
 
@@ -3796,6 +3797,27 @@ document.querySelectorAll("[data-rs-view]").forEach(btn => {
     try{var v=JSON.parse(sessionStorage.getItem(KEY));if(!v)return;F.forEach(function(n,i){form.elements[n].value=v[i]});form.requestSubmit()}catch(e){}
   });
 })();
+</script>
+<script>
+/* members ki list Excel (CSV) mein download */
+document.getElementById("xlButtons").addEventListener("click",async function(e){
+  var b=e.target.closest("button[data-xl]"); if(!b)return;
+  var want=b.getAttribute("data-xl"); b.disabled=true;
+  try{
+    var r=await api({action:"adminList",adminId:admin.adminId,password:admin.password,managedAdminId:activeManagedAdminId||""});
+    if(!r.success){alert(r.message||"Data load nahi hua.");return;}
+    var list=(r.applications||[]).filter(function(a){return !want||String(a.status||"").trim().toUpperCase()===want});
+    if(!list.length){alert("Is list mein koi member nahi hai.");return;}
+    var cols=[["applicationId","Application ID"],["memberId","Member ID"],["name","Name"],["fatherName","Father Name"],["mobile","Mobile"],["email","Email"],["dob","Date of Birth"],["state","State"],["mandal","Mandal"],["district","District"],["address","Address"],["post","Post"],["status","Status"]];
+    function cell(v){v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+    var lines=[cols.map(function(c){return cell(c[1])}).join(",")].concat(list.map(function(a){return cols.map(function(c){return cell(a[c[0]])}).join(",")}));
+    var blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+    var link=document.createElement("a");link.href=URL.createObjectURL(blob);
+    link.download="RastriyaSenaa-"+(want||"ALL").toLowerCase()+"-"+new Date().toISOString().slice(0,10)+".csv";
+    document.body.appendChild(link);link.click();link.remove();
+  }catch(x){alert("Download nahi hua. Internet check karke dobara try karein.");}
+  finally{b.disabled=false;}
+});
 </script>
 </body>
 </html>
