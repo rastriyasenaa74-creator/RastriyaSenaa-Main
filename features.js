@@ -5,7 +5,7 @@
   var URL_="";
   function call(d){return fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){return r.json()})}
   function el(t,text,css){var e=document.createElement(t);if(text)e.textContent=text;if(css)e.style.cssText=css;return e}
-  function saved(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}}
+  function saved(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
   function auth(){
     if(page==="admin.html")return {adminId:admin.adminId,password:admin.password};
     var m=saved("rsMember"),a=saved("rsAdmin");
