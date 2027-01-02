@@ -22,11 +22,7 @@
 </head>
 
 <body>
-<div id="splash" style="display:none;position:fixed;inset:0;z-index:9999;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center">
-<img src="logo.png" alt="RastriyaSenaa" style="width:min(70vw,300px)">
-<strong style="font-size:22px;color:#e31b23">Jai Bhim · Jai Samvidhan</strong>
-</div>
-<script>(function(){var app=matchMedia("(display-mode: standalone)").matches||document.referrer.indexOf("android-app://")===0;if(!app||sessionStorage.getItem("splash"))return;sessionStorage.setItem("splash","1");var s=document.getElementById("splash");s.style.display="flex";setTimeout(function(){s.remove()},2500)})();</script>
+
 <header></header>
 <main>
 <section class="hero">
@@ -39,7 +35,7 @@
         <a class="btn red" href="register.html">JOIN TEAM RASTRIYASENAA</a>
         <a class="btn outline" href="about.html">LEARN MORE</a>
         <a class="btn white" id="appDownload" href="rastriyasenaa.apk" download>⬇ DOWNLOAD APP</a>
-        <script>if(matchMedia("(display-mode: standalone)").matches||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("splash"))document.getElementById("appDownload").style.display="none";</script>
+        <script>if(matchMedia("(display-mode: standalone)").matches||document.referrer.indexOf("android-app://")===0||sessionStorage.getItem("rsApp"))document.getElementById("appDownload").style.display="none";</script>
       </div>
       <div class="hero-line"><span></span><small>न्याय • समानता • संविधान</small><span></span></div>
     </div>
