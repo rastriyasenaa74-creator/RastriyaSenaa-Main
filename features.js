@@ -60,7 +60,7 @@
       var m=t.match(/NEWS_URL\s*=\s*["'](https:[^"']+)/);if(!m)return;URL_=m[1];
       if(page==="index.html")ticker();
       if(page==="admin.html")adminForm();
-      if(page==="about.html"){var w=el("div","","max-width:560px;margin:0 auto;padding:16px");w.appendChild(el("h2","पदाधिकारी"));var box=el("div");w.appendChild(box);var ft=document.querySelector("footer");document.body.insertBefore(w,ft&&ft.parentNode===document.body?ft:null);officers(box)}
+      if(page==="about.html"){var w=el("div","","max-width:560px;margin:0 auto;padding:16px");w.id="rsOfficers";var box=el("div");w.appendChild(box);var ft=document.querySelector("footer");document.body.insertBefore(w,ft&&ft.parentNode===document.body?ft:null);officers(box)}
     });
   }
   if(document.readyState==="complete")run();else addEventListener("load",run);
