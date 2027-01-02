@@ -30,7 +30,7 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
     d.innerHTML='<div class="p"><img src="welcome.jpg" alt=""></div><img class="l" src="logo.png" alt="RastriyaSenaa"><b>जय भीम · जय संविधान</b><hr><em>RastriyaSenaa में आपका स्वागत है</em><small>मानव जन कल्याण समिति</small>';
     /* photo load hone ke baad hi animation shuru ho */
     var pre=new Image(),shown=false;
-    function show(){if(shown)return;shown=true;document.body.appendChild(d);document.documentElement.classList.remove("rsboot");setTimeout(function(){d.style.opacity=0;setTimeout(function(){d.remove()},700)},6500)}
+    function show(){if(shown)return;shown=true;document.body.appendChild(d);document.documentElement.classList.remove("rsboot");setTimeout(function(){d.remove()},6500)}
     pre.onload=pre.onerror=show;pre.src="welcome.jpg";setTimeout(show,2500);
   }
   function build(){
