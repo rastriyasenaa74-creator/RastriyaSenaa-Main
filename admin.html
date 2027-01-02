@@ -3794,13 +3794,13 @@ document.querySelectorAll("[data-rs-view]").forEach(btn => {
   var KEY="rsAdmin",form=document.getElementById("loginForm"),box=document.getElementById("panel"),F=["adminId","password"],typed=null;
   form.addEventListener("submit",function(){typed=F.map(function(n){return form.elements[n].value})},true);
   new MutationObserver(function(){
-    if(box.style.display==="block"&&typed){try{sessionStorage.setItem(KEY,JSON.stringify(typed))}catch(e){}}
+    if(box.style.display==="block"&&typed){try{localStorage.setItem(KEY,JSON.stringify(typed))}catch(e){}}
   }).observe(box,{attributes:true,attributeFilter:["style"]});
   document.addEventListener("click",function(e){
-    if(e.target.closest("#logoutBtn,#rsLogoutTop,#rsLogoutSettings")){typed=null;try{sessionStorage.removeItem(KEY)}catch(x){}}
+    if(e.target.closest("#logoutBtn,#rsLogoutTop,#rsLogoutSettings")){typed=null;try{localStorage.removeItem(KEY)}catch(x){}}
   },true);
   window.addEventListener("load",function(){
-    try{var v=JSON.parse(sessionStorage.getItem(KEY));if(!v)return;F.forEach(function(n,i){form.elements[n].value=v[i]});form.requestSubmit()}catch(e){}
+    try{var v=JSON.parse(localStorage.getItem(KEY));if(!v)return;F.forEach(function(n,i){form.elements[n].value=v[i]});form.requestSubmit()}catch(e){}
   });
 })();
 </script>
