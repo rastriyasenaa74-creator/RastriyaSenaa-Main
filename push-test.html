@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notification Test</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:520px;margin:0 auto;padding:16px;background:#fff;color:#111}
+button{width:100%;padding:16px;border:0;border-radius:14px;background:#f4bd22;color:#111;font-size:17px;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;font-size:14px;background:#f2f3f5;padding:12px;border-radius:10px}
+</style>
+</head>
+<body>
+<h2>Notification Test</h2>
+<button id="b" type="button">🔔 घंटी चालू करें</button>
+<pre id="log"></pre>
+<script>
+var out=document.getElementById("log"),os=null;
+function log(t){out.textContent+=t+"\n"}
+function state(){
+  log("Permission: "+(window.Notification?Notification.permission:"support nahi"));
+  if(os)log("Subscribed: "+!!os.User.PushSubscription.optedIn+"\nID: "+(os.User.PushSubscription.id||"nahi"));
+}
+window.onerror=function(m){log("Error: "+m)};
+log("Site: "+location.origin);
+log("Push support: "+("PushManager" in window));
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){
+  try{
+    await OneSignal.init({appId:"82dd5ea1-fc31-485f-bb3b-17d6ce04f50f",serviceWorkerPath:"sw.js",serviceWorkerParam:{scope:"/"}});
+    os=OneSignal;log("OneSignal chalu ho gaya");state();
+  }catch(e){log("OneSignal error: "+(e&&e.message||e))}
+});
+var s=document.createElement("script");
+s.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js";
+s.onerror=function(){log("OneSignal file load nahi hui (internet ya ad blocker)")};
+document.head.appendChild(s);
+document.getElementById("b").onclick=async function(){
+  if(!os){log("OneSignal abhi chalu nahi hua");return}
+  try{
+    await os.Notifications.requestPermission();
+    await os.User.PushSubscription.optIn();
+    setTimeout(state,3000);
+  }catch(e){log("Error: "+(e&&e.message||e))}
+};
+</script>
+</body>
+</html>
