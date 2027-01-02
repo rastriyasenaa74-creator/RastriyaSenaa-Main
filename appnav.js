@@ -16,7 +16,18 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
   function inside(){try{return !!(localStorage.getItem("rsMember")||localStorage.getItem("rsAdmin")||sessionStorage.getItem("rsMember")||sessionStorage.getItem("rsAdmin"))}catch(e){return false}}
   var page=location.pathname.split("/").pop()||"index.html";
   if(!inside()&&["login.html","admin.html","register.html","status.html"].indexOf(page)<0){location.replace("login.html");return}
+  function splash(){
+    try{if(sessionStorage.getItem("splash"))return;sessionStorage.setItem("splash","1")}catch(e){}
+    var st=document.createElement("style");
+    st.textContent="@keyframes rsPop{0%{opacity:0;transform:scale(.3) rotate(-25deg)}70%{opacity:1;transform:scale(1.08) rotate(3deg)}100%{transform:scale(1)}}@keyframes rsUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}#rsSplash{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .4s}#rsSplash img{width:min(68vw,280px);animation:rsPop 1.1s ease-out both}#rsSplash b{font:700 23px Arial,sans-serif;color:#0145ab;animation:rsUp .8s ease-out both}#rsSplash b+b{color:#e31b23;margin-top:-14px}";
+    document.head.appendChild(st);
+    var d=document.createElement("div");d.id="rsSplash";
+    d.innerHTML='<img src="logo.png" alt="RastriyaSenaa"><b style="animation-delay:.8s">जय भीम</b><b style="animation-delay:1.2s">जय संविधान</b>';
+    document.body.appendChild(d);
+    setTimeout(function(){d.style.opacity=0;setTimeout(function(){d.remove()},400)},2600);
+  }
   function build(){
+    splash();
     var tabs=[
       ["index.html","Home",'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>'],
       ["news.html","सूचना",'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20h4"/>'],
@@ -34,9 +45,9 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
       return '<a href="'+t[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg viewBox="0 0 24 24">'+t[2]+'</svg>'+t[1]+'</a>';
     }).join("");
     document.body.appendChild(nav);
-    function gate(){var ok=inside();nav.style.display=ok?"flex":"none";var l=document.getElementById("rsMore");if(l)l.style.display=ok?"none":"flex";
+    function gate(){var ok=inside();nav.style.display=ok?"flex":"none";var l=document.getElementById("rsMore");var cv=document.getElementById("cardArea");if(l)l.style.display=cv&&cv.style.display==="block"?"none":"flex";
       if(page==="login.html"){var card=document.getElementById("cardArea"),on=ok&&card&&card.style.display==="block";Array.from(document.querySelectorAll("#loginForm,.login-tabs,h1,.sub")).filter(function(x){return !x.closest(".mcard")}).forEach(function(x){x.style.display=on?"none":"";if(x.id==="loginForm"||x.className==="login-tabs")x.style.display=on?"none":(x.className==="login-tabs"?"flex":"")})}}
-    if(page==="login.html"){var box=document.querySelector("#loginForm");if(box){var m=document.createElement("div");m.id="rsMore";m.style.cssText="display:flex;gap:8px;margin-top:14px";m.innerHTML=[["register.html","रजिस्ट्रेशन करें"],["status.html","स्थिति देखें"]].map(function(x){return '<a href="'+x[0]+'" style="flex:1;text-align:center;padding:12px;border:2px solid #0145ab;border-radius:8px;color:#0145ab;font-weight:700;text-decoration:none">'+x[1]+'</a>'}).join("");box.parentNode.appendChild(m)}}
+    if(page==="login.html"){var box=document.querySelector("#loginForm");if(box&&!document.getElementById("rsMore")){var m=document.createElement("div");m.id="rsMore";m.style.cssText="display:flex;gap:8px;margin-top:14px";m.innerHTML=[["register.html","रजिस्ट्रेशन करें"],["status.html","स्थिति देखें"]].map(function(x){return '<a href="'+x[0]+'" style="flex:1;text-align:center;padding:12px;border:2px solid #0145ab;border-radius:8px;color:#0145ab;font-weight:700;text-decoration:none">'+x[1]+'</a>'}).join("");box.parentNode.appendChild(m)}}
     if(!inside()&&(page==="register.html"||page==="status.html")){var k=document.createElement("a");k.href="login.html";k.textContent="← लॉगिन पर वापस";k.style.cssText="display:block;padding:12px 16px;font-weight:700;color:#0145ab";document.body.insertBefore(k,document.body.firstChild);var h=document.createElement("style");h.textContent="header{display:none!important}";document.head.appendChild(h)}
     var top=document.querySelector(".rs-topright");
     if(top){var hm=document.createElement("a");hm.href="index.html";hm.textContent="🏠 Home";hm.style.cssText="padding:10px 14px;border-radius:8px;background:#0145ab;color:#fff;font-weight:700;text-decoration:none;margin-right:8px";top.insertBefore(hm,top.firstChild)}
@@ -61,18 +72,18 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
   }
   function home(){
     var st=document.createElement("style");
-    st.textContent="body{background:#f4f5f8!important}body>*:not(#rsHome):not(#rsTabs):not(#splash){display:none!important}"+
+    st.textContent="body{background:#f4f5f8!important}body>*:not(#rsHome):not(#rsTabs):not(#rsSplash){display:none!important}"+
       "#rsHome{font-family:Arial,sans-serif;color:#111;max-width:520px;margin:0 auto}#rsHome *{box-sizing:border-box}"+
       "#rsHome .h{display:flex;align-items:center;gap:12px;background:#0145ab;color:#fff;padding:16px 16px 56px}#rsHome .h img{width:54px;height:54px}#rsHome .h b{display:block;font-size:21px}#rsHome .h small{color:#f4bd22;font-size:12px}"+
       "#rsHome .ban{display:flex;align-items:center;gap:14px;margin:-40px 14px 0;padding:16px;background:#fff;border-radius:18px;box-shadow:0 6px 20px #0002}#rsHome .ban img{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid #f4bd22}#rsHome .ban strong{font-size:17px;line-height:1.45}#rsHome .ban span{display:block;margin-top:6px;color:#e31b23;font-size:12px;font-weight:700}"+
-      "#rsHome .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 14px}#rsHome .g a{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:16px 4px;text-decoration:none;color:#111;font-size:12px;font-weight:700;box-shadow:0 2px 10px #0001}#rsHome .g i{font-style:normal;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#eaf0fb}"+
+      "#rsHome .g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 14px}#rsHome .g a{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:16px 4px;text-decoration:none;color:#111;font-size:12px;font-weight:700;box-shadow:0 2px 10px #0001}#rsHome .g a:last-child:nth-child(odd){grid-column:1/-1}#rsHome .g i{font-style:normal;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#eaf0fb}"+
       "#rsHome .c{display:flex;margin:0 14px 16px;background:#e31b23;color:#fff;border-radius:16px;padding:14px 0;text-align:center}#rsHome .c div{flex:1;font-size:12px}#rsHome .c b{display:block;font-size:24px}"+
       "#rsHome .f{text-align:center;font-weight:700;color:#0145ab;font-size:13px;padding:4px}";
     document.head.appendChild(st);
     var soc=[["X (Twitter)","#000","https://x.com/RastriyaSenaa_"],["Facebook","#1877f2","https://www.facebook.com/share/1JkKQFvTW6/"],["Instagram","#c13584","https://www.instagram.com/rastriyasenaa__"],["YouTube","#e00","https://youtube.com/@rastriyasenaa"]];
     var d=document.createElement("main");d.id="rsHome";
     d.innerHTML='<div class="h"><img src="logo.png" alt=""><div><b>RastriyaSenaa</b><small>मानव जन कल्याण समिति</small></div></div>'+
-      '<div class="ban"><img src="baba-saheb-web.jpg" alt="डॉ. बाबासाहेब आंबेडकर"><div><strong>शिक्षित बनो, संगठित रहो और संघर्ष करो</strong><span>— डॉ. बाबासाहेब आंबेडकर</span></div></div>'+
+      '<div class="ban" style="flex-direction:column;text-align:center"><img src="baba-saheb-web.jpg" alt="डॉ. बाबासाहेब आंबेडकर"><div><span style="margin:0">विचार • शिक्षा • समानता</span><strong style="display:block;margin:8px 0;font-size:20px">शिक्षित बनो, संगठित रहो और संघर्ष करो</strong><em style="display:block;font-style:normal;color:#555;font-size:14px;line-height:1.6">“जो कौम अपना इतिहास नहीं जानती, वह कौम अपना भविष्य नहीं बना सकती।”</em><span>— डॉ. बाबासाहेब आंबेडकर</span></div></div>'+
       '<div class="g" style="grid-template-columns:1fr 1fr">'+soc.map(function(x){return '<a target="_blank" rel="noopener" style="background:'+x[1]+';color:#fff;font-size:15px" href="'+x[2]+'">'+x[0]+'</a>'}).join("")+'</div>'+
       '<div class="g" style="grid-template-columns:1fr 1fr">'+(localStorage.getItem("rsAdmin")?[["admin.html","⚙️","एडमिन पैनल"]]:[["login.html?card=1","🪪","ID कार्ड"]]).concat([["about.html","👥","हमारे बारे में"],["mission.html","🎯","मिशन"],["news.html","📢","सूचना"],["contact.html","📞","संपर्क"]]).map(function(b){return '<a href="'+b[0]+'"><i>'+b[1]+'</i>'+b[2]+'</a>'}).join("")+'</div>'+
       '<div class="c"><div><b data-from="registerCount">—</b>पंजीकरण</div><div><b data-from="approveCount">—</b>स्वीकृत सदस्य</div></div>'+
