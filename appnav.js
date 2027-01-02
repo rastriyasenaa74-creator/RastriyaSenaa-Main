@@ -17,7 +17,7 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
   var page=location.pathname.split("/").pop()||"index.html";
   if(!inside()&&["login.html","admin.html","register.html","status.html"].indexOf(page)<0){location.replace("login.html");return}
   function splash(){
-    try{if(sessionStorage.getItem("rsWelcome"))return;sessionStorage.setItem("rsWelcome","1")}catch(e){}
+    try{if(sessionStorage.getItem("rsWelcome")){setTimeout(function(){document.documentElement.classList.remove("rsboot")},60);return}sessionStorage.setItem("rsWelcome","1")}catch(e){}
     var st=document.createElement("style");
     st.textContent="@keyframes rsZoom{from{opacity:0;transform:scale(1.18)}25%{opacity:1}to{opacity:1;transform:scale(1)}}@keyframes rsUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes rsLine{from{width:0}to{width:150px}}"+
       "#rsSplash{position:fixed;inset:0;z-index:99999;overflow:hidden;background:#021b52;display:flex;flex-direction:column;align-items:center;transition:opacity .7s;font-family:Arial,sans-serif;text-align:center}"+
@@ -30,7 +30,7 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
     d.innerHTML='<div class="p"><img src="welcome.jpg" alt=""></div><img class="l" src="logo.png" alt="RastriyaSenaa"><b>जय भीम · जय संविधान</b><hr><em>RastriyaSenaa में आपका स्वागत है</em><small>मानव जन कल्याण समिति</small>';
     /* photo load hone ke baad hi animation shuru ho */
     var pre=new Image(),shown=false;
-    function show(){if(shown)return;shown=true;document.body.appendChild(d);setTimeout(function(){d.style.opacity=0;setTimeout(function(){d.remove()},700)},6500)}
+    function show(){if(shown)return;shown=true;document.body.appendChild(d);document.documentElement.classList.remove("rsboot");setTimeout(function(){d.style.opacity=0;setTimeout(function(){d.remove()},700)},6500)}
     pre.onload=pre.onerror=show;pre.src="welcome.jpg";setTimeout(show,2500);
   }
   function build(){
