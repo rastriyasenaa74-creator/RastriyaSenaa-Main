@@ -17,7 +17,7 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
   var page=location.pathname.split("/").pop()||"index.html";
   if(!inside()&&["login.html","admin.html","register.html","status.html"].indexOf(page)<0){location.replace("login.html");return}
   function splash(){
-    try{if(sessionStorage.getItem("splash"))return;sessionStorage.setItem("splash","1")}catch(e){}
+    try{if(sessionStorage.getItem("rsWelcome"))return;sessionStorage.setItem("rsWelcome","1")}catch(e){}
     var st=document.createElement("style");
     st.textContent="@keyframes rsPhoto{from{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.08)}to{transform:scale(1)}}@keyframes rsLogo{from{opacity:0;transform:translateY(60px) rotate(-180deg) scale(.4)}to{opacity:1;transform:none}}@keyframes rsUp{from{opacity:0;transform:translateY(34px);letter-spacing:10px}to{opacity:1;transform:none;letter-spacing:1px}}@keyframes rsRing{from{transform:scale(.85);opacity:.8}to{transform:scale(1.6);opacity:0}}"+
       "#rsSplash{position:fixed;inset:0;z-index:99999;overflow:hidden;background:radial-gradient(circle at 50% 32%,#1a6be0,#0145ab 55%,#00205c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s;font-family:Arial,sans-serif}"+
@@ -31,6 +31,7 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
     setTimeout(function(){d.style.opacity=0;setTimeout(function(){d.remove()},500)},7000);
   }
   function build(){
+    var old=document.getElementById("splash");if(old)old.remove();
     splash();
     var tabs=[
       ["index.html","Home",'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>'],
