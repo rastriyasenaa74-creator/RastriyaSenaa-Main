@@ -1,4 +1,4 @@
-/* Sirf app ke andar: niche Instagram jaisa tab bar */
+
 (function(){
   var app=false;
   try{app=sessionStorage.getItem("rsApp")==="1"}catch(e){}
@@ -9,7 +9,7 @@
     var page=location.pathname.split("/").pop()||"index.html";
     var tabs=[
       ["index.html","Home",'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>'],
-      ["about.html","About",'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/>'],
+      ["news.html","सूचना",'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20h4"/>'],
       ["register.html","Join",'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>'],
       ["status.html","Status",'<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>'],
       ["login.html","Login",'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 4-7 8-7s8 2.500 8 7"/>']
@@ -42,7 +42,7 @@
       "#rsHome .c{display:flex;margin:0 14px 16px;background:#e31b23;color:#fff;border-radius:16px;padding:14px 0;text-align:center}#rsHome .c div{flex:1;font-size:12px}#rsHome .c b{display:block;font-size:24px}"+
       "#rsHome .f{text-align:center;font-weight:700;color:#0145ab;font-size:13px;padding:4px}";
     document.head.appendChild(st);
-    var btn=[["register.html","📝","सदस्य बनें"],["login.html","🪪","ID कार्ड"],["status.html","🔍","स्थिति देखें"],["about.html","👥","हमारे बारे में"],["mission.html","🎯","मिशन"],["contact.html","📞","संपर्क"]];
+    var btn=[["register.html","📝","सदस्य बनें"],["login.html","🪪","ID कार्ड"],["status.html","🔍","स्थिति देखें"],["about.html","👥","हमारे बारे में"],["news.html","📢","सूचना"],["contact.html","📞","संपर्क"]];
     var d=document.createElement("main");d.id="rsHome";
     d.innerHTML='<div class="h"><img src="logo.png" alt=""><div><b>RastriyaSenaa</b><small>मानव जन कल्याण समिति</small></div></div>'+
       '<div class="ban"><img src="baba-saheb-web.jpg" alt="डॉ. बाबासाहेब आंबेडकर"><div><strong>शिक्षित बनो, संगठित रहो और संघर्ष करो</strong><span>— डॉ. बाबासाहेब आंबेडकर</span></div></div>'+
