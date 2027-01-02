@@ -1,12 +1,15 @@
-
+/* Sirf app ke andar: niche Instagram jaisa tab bar */
+document.head.appendChild(Object.assign(document.createElement("script"),{src:"app.js"}));
 (function(){
   var app=false;
   try{app=sessionStorage.getItem("rsApp")==="1"}catch(e){}
   app=app||matchMedia("(display-mode: standalone)").matches||document.referrer.indexOf("android-app://")===0;
   if(!app)return;
   try{sessionStorage.setItem("rsApp","1")}catch(e){}
+  function inside(){try{return !!(sessionStorage.getItem("rsMember")||sessionStorage.getItem("rsAdmin"))}catch(e){return false}}
+  var page=location.pathname.split("/").pop()||"index.html";
+  if(!inside()&&["login.html","admin.html","register.html","status.html"].indexOf(page)<0){location.replace("login.html");return}
   function build(){
-    var page=location.pathname.split("/").pop()||"index.html";
     var tabs=[
       ["index.html","Home",'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>'],
       ["news.html","सूचना",'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20h4"/>'],
@@ -26,6 +29,10 @@
       return '<a href="'+t[0]+'"'+(on?' class="on" aria-current="page"':'')+'><svg viewBox="0 0 24 24">'+t[2]+'</svg>'+t[1]+'</a>';
     }).join("");
     document.body.appendChild(nav);
+    function gate(){var ok=inside();nav.style.display=ok?"flex":"none";var l=document.getElementById("rsMore");if(l)l.style.display=ok?"none":"flex"}
+    if(page==="login.html"){var box=document.querySelector("#loginForm");if(box){var m=document.createElement("div");m.id="rsMore";m.style.cssText="display:flex;gap:8px;margin-top:14px";m.innerHTML=[["register.html","रजिस्ट्रेशन करें"],["status.html","स्थिति देखें"]].map(function(x){return '<a href="'+x[0]+'" style="flex:1;text-align:center;padding:12px;border:2px solid #0145ab;border-radius:8px;color:#0145ab;font-weight:700;text-decoration:none">'+x[1]+'</a>'}).join("");box.parentNode.appendChild(m)}}
+    if(!inside()&&(page==="register.html"||page==="status.html")){var k=document.createElement("a");k.href="login.html";k.textContent="← लॉगिन पर वापस";k.style.cssText="display:block;padding:12px 16px;font-weight:700;color:#0145ab";document.body.insertBefore(k,document.body.firstChild);var h=document.createElement("style");h.textContent="header{display:none!important}";document.head.appendChild(h)}
+    gate();setInterval(gate,600);
 
     var s2=document.createElement("style");
     s2.textContent="header .top{display:none!important}header .brand{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;padding-left:52px;background:url(logo.png) left center/44px 44px no-repeat;min-height:44px;flex-direction:column;align-items:flex-start;justify-content:center}";
@@ -42,11 +49,11 @@
       "#rsHome .c{display:flex;margin:0 14px 16px;background:#e31b23;color:#fff;border-radius:16px;padding:14px 0;text-align:center}#rsHome .c div{flex:1;font-size:12px}#rsHome .c b{display:block;font-size:24px}"+
       "#rsHome .f{text-align:center;font-weight:700;color:#0145ab;font-size:13px;padding:4px}";
     document.head.appendChild(st);
-    var btn=[["register.html","📝","सदस्य बनें"],["login.html","🪪","ID कार्ड"],["status.html","🔍","स्थिति देखें"],["about.html","👥","हमारे बारे में"],["news.html","📢","सूचना"],["contact.html","📞","संपर्क"]];
+    var soc=[["X (Twitter)","#000","https://x.com/RastriyaSenaa_"],["Facebook","#1877f2","https://www.facebook.com/share/1JkKQFvTW6/"],["Instagram","#c13584","https://www.instagram.com/rastriyasenaa__"],["YouTube","#e00","https://youtube.com/@rastriyasenaa"]];
     var d=document.createElement("main");d.id="rsHome";
     d.innerHTML='<div class="h"><img src="logo.png" alt=""><div><b>RastriyaSenaa</b><small>मानव जन कल्याण समिति</small></div></div>'+
       '<div class="ban"><img src="baba-saheb-web.jpg" alt="डॉ. बाबासाहेब आंबेडकर"><div><strong>शिक्षित बनो, संगठित रहो और संघर्ष करो</strong><span>— डॉ. बाबासाहेब आंबेडकर</span></div></div>'+
-      '<div class="g">'+btn.map(function(b){return '<a href="'+b[0]+'"><i>'+b[1]+'</i>'+b[2]+'</a>'}).join("")+'</div>'+
+      '<div class="g" style="grid-template-columns:1fr 1fr">'+soc.map(function(x){return '<a target="_blank" rel="noopener" style="background:'+x[1]+';color:#fff;font-size:15px" href="'+x[2]+'">'+x[0]+'</a>'}).join("")+'</div>'+
       '<div class="c"><div><b data-from="registerCount">—</b>पंजीकरण</div><div><b data-from="approveCount">—</b>स्वीकृत सदस्य</div></div>'+
       '<div class="f">जय भीम · जय संविधान</div>';
     document.body.insertBefore(d,document.getElementById("rsTabs"));
