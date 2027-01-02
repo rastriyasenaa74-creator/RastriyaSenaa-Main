@@ -6,6 +6,13 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
   app=app||matchMedia("(display-mode: standalone)").matches||document.referrer.indexOf("android-app://")===0;
   if(!app)return;
   try{sessionStorage.setItem("rsApp","1")}catch(e){}
+  var KEYS=["rsMember","rsAdmin"];
+  function forget(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch(e){}}
+  try{KEYS.forEach(function(k){var v=localStorage.getItem(k)||sessionStorage.getItem(k);if(v){localStorage.setItem(k,v);sessionStorage.setItem(k,v)}})}catch(e){}
+  document.addEventListener("click",function(e){
+    if(e.target.closest(".actions button.black"))forget("rsMember");
+    if(e.target.closest("#logoutBtn,#rsLogoutTop,#rsLogoutSettings"))forget("rsAdmin");
+  },true);
   function inside(){try{return !!(localStorage.getItem("rsMember")||localStorage.getItem("rsAdmin")||sessionStorage.getItem("rsMember")||sessionStorage.getItem("rsAdmin"))}catch(e){return false}}
   var page=location.pathname.split("/").pop()||"index.html";
   if(!inside()&&["login.html","admin.html","register.html","status.html"].indexOf(page)<0){location.replace("login.html");return}
@@ -35,6 +42,16 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
     if(top){var hm=document.createElement("a");hm.href="index.html";hm.textContent="🏠 Home";hm.style.cssText="padding:10px 14px;border-radius:8px;background:#0145ab;color:#fff;font-weight:700;text-decoration:none;margin-right:8px";top.insertBefore(hm,top.firstChild)}
     var ca=document.getElementById("cardArea");
     if(page==="login.html"&&ca&&location.search.indexOf("card=1")<0){new MutationObserver(function(){if(ca.style.display==="block")setTimeout(function(){location.replace("index.html")},300)}).observe(ca,{attributes:true,attributeFilter:["style"]})}
+    /* jis role se abhi login hua, sirf wahi yaad rahe */
+    var box2=document.getElementById(page==="admin.html"?"panel":"cardArea");
+    if(box2&&(page==="admin.html"||page==="login.html")){new MutationObserver(function(){if(box2.style.display==="block")forget(page==="admin.html"?"rsMember":"rsAdmin")}).observe(box2,{attributes:true,attributeFilter:["style"]})}
+    /* card load hote waqt form mat dikhao */
+    var fm=document.getElementById("loginForm"),has=false;try{has=!!localStorage.getItem("rsMember")}catch(e){}
+    if(page==="login.html"&&has&&fm&&location.search.indexOf("card=1")>=0){
+      var w=document.createElement("p");w.textContent="ID कार्ड लोड हो रहा है...";w.style.cssText="text-align:center;font-weight:700";fm.parentNode.insertBefore(w,fm);
+      var wait=document.createElement("style");wait.textContent="#loginForm,.login-tabs,#rsMore{display:none!important}";document.head.appendChild(wait);
+      var n0=0,t=setInterval(function(){var c=document.getElementById("cardArea");if((c&&c.style.display==="block")||++n0>50){clearInterval(t);w.remove();wait.remove()}},300);
+    }
     gate();setInterval(gate,600);
 
     var s2=document.createElement("style");
