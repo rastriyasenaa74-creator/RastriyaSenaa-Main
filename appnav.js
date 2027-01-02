@@ -56,7 +56,6 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
     function gate(){var ok=inside();nav.style.display=ok?"flex":"none";var l=document.getElementById("rsMore");var cv=document.getElementById("cardArea");if(l)l.style.display=cv&&cv.style.display==="block"?"none":"flex";
       if(page==="login.html"){var card=document.getElementById("cardArea"),on=ok&&card&&card.style.display==="block";Array.from(document.querySelectorAll("#loginForm,.login-tabs,h1,.sub")).filter(function(x){return !x.closest(".mcard")}).forEach(function(x){x.style.display=on?"none":"";if(x.id==="loginForm"||x.className==="login-tabs")x.style.display=on?"none":(x.className==="login-tabs"?"flex":"")})}}
     if(page==="login.html"){var box=document.querySelector("#loginForm");if(box&&!document.getElementById("rsMore")){var m=document.createElement("div");m.id="rsMore";m.style.cssText="display:flex;gap:8px;margin-top:14px";m.innerHTML=[["register.html","रजिस्ट्रेशन करें"],["status.html","स्थिति देखें"]].map(function(x){return '<a href="'+x[0]+'" style="flex:1;text-align:center;padding:12px;border:2px solid #0145ab;border-radius:8px;color:#0145ab;font-weight:700;text-decoration:none">'+x[1]+'</a>'}).join("");box.parentNode.appendChild(m)}}
-    if(!inside()&&(page==="register.html"||page==="status.html")){var k=document.createElement("a");k.href="login.html";k.textContent="← लॉगिन पर वापस";k.style.cssText="display:block;padding:12px 16px;font-weight:700;color:#0145ab";document.body.insertBefore(k,document.body.firstChild);var h=document.createElement("style");h.textContent="header{display:none!important}";document.head.appendChild(h)}
     var top=document.querySelector(".rs-topright");
     if(top){var hm=document.createElement("a");hm.href="index.html";hm.textContent="🏠 Home";hm.style.cssText="padding:10px 14px;border-radius:8px;background:#0145ab;color:#fff;font-weight:700;text-decoration:none;margin-right:8px";top.insertBefore(hm,top.firstChild)}
     var ca=document.getElementById("cardArea");
@@ -70,6 +69,19 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
       var w=document.createElement("p");w.textContent="ID कार्ड लोड हो रहा है...";w.style.cssText="text-align:center;font-weight:700";fm.parentNode.insertBefore(w,fm);
       var wait=document.createElement("style");wait.textContent="#loginForm,.login-tabs,#rsMore{display:none!important}";document.head.appendChild(wait);
       var n0=0,t=setInterval(function(){var c=document.getElementById("cardArea");if((c&&c.style.display==="block")||++n0>50){clearInterval(t);w.remove();wait.remove()}},300);
+    }
+    /* andar ke pages app jaise */
+    var T={"about.html":"पदाधिकारी","mission.html":"मिशन","contact.html":"संपर्क","news.html":"सूचना और बैठक","register.html":"सदस्य बनें","status.html":"स्थिति देखें"}[page];
+    if(T){
+      var bar=document.createElement("div");bar.id="rsBar";
+      bar.innerHTML='<a href="'+(inside()?"index.html":"login.html")+'" aria-label="वापस">←</a><b>'+T+'</b><img src="logo.png" alt="">';
+      document.body.insertBefore(bar,document.body.firstChild);
+      var ps=document.createElement("style");
+      ps.textContent="#rsBar{position:sticky;top:0;z-index:8000;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#0145ab;color:#fff;font:700 19px Arial,sans-serif}#rsBar a{color:#fff;text-decoration:none;font-size:26px;line-height:1}#rsBar b{flex:1}#rsBar img{width:38px;height:38px}"+
+        "header,footer,.head h1,.head h2,main h2:first-child{display:none!important}body{background:#f4f5f8!important}.section{padding:12px 0!important}.head{margin:0 0 12px!important;padding:0!important}.head p{font-size:14px!important;margin:0!important}"+
+        ".two,.three,.grid{display:block!important}.card{padding:16px!important;margin:0 0 12px!important;min-height:0!important;border-radius:14px!important;box-shadow:0 2px 10px #0001!important}.card h3{margin:0 0 6px!important;font-size:17px!important}.card p{margin:0!important;font-size:14px!important}"+
+        (page==="about.html"?"body>*:not(#rsBar):not(#rsOfficers):not(#rsTabs):not(#rsSplash){display:none!important}":"");
+      document.head.appendChild(ps);
     }
     gate();setInterval(gate,600);
 
@@ -93,7 +105,7 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
     d.innerHTML='<div class="h"><img src="logo.png" alt=""><div><b>RastriyaSenaa</b><small>मानव जन कल्याण समिति</small></div></div>'+
       '<div class="ban" style="flex-direction:column;text-align:center"><img src="baba-saheb-web.jpg" alt="डॉ. बाबासाहेब आंबेडकर"><div><span style="margin:0">विचार • शिक्षा • समानता</span><strong style="display:block;margin:8px 0;font-size:20px">शिक्षित बनो, संगठित रहो और संघर्ष करो</strong><em style="display:block;font-style:normal;color:#555;font-size:14px;line-height:1.6">“जो कौम अपना इतिहास नहीं जानती, वह कौम अपना भविष्य नहीं बना सकती।”</em><span>— डॉ. बाबासाहेब आंबेडकर</span></div></div>'+
       '<div class="g" style="grid-template-columns:1fr 1fr">'+soc.map(function(x){return '<a target="_blank" rel="noopener" style="background:'+x[1]+';color:#fff;font-size:15px" href="'+x[2]+'">'+x[0]+'</a>'}).join("")+'</div>'+
-      '<div class="g" style="grid-template-columns:1fr 1fr">'+(localStorage.getItem("rsAdmin")?[["admin.html","⚙️","एडमिन पैनल"]]:[["login.html?card=1","🪪","ID कार्ड"]]).concat([["about.html","👥","हमारे बारे में"],["mission.html","🎯","मिशन"],["news.html","📢","सूचना"],["contact.html","📞","संपर्क"]]).map(function(b){return '<a href="'+b[0]+'"><i>'+b[1]+'</i>'+b[2]+'</a>'}).join("")+'</div>'+
+      '<div class="g" style="grid-template-columns:1fr 1fr">'+(localStorage.getItem("rsAdmin")?[["admin.html","⚙️","एडमिन पैनल"]]:[["login.html?card=1","🪪","ID कार्ड"]]).concat([["about.html","👥","पदाधिकारी"],["mission.html","🎯","मिशन"],["news.html","📢","सूचना"],["contact.html","📞","संपर्क"]]).map(function(b){return '<a href="'+b[0]+'"><i>'+b[1]+'</i>'+b[2]+'</a>'}).join("")+'</div>'+
       '<div class="c"><div><b data-from="registerCount">—</b>पंजीकरण</div><div><b data-from="approveCount">—</b>स्वीकृत सदस्य</div></div>'+
       '<div class="f">जय भीम · जय संविधान</div>';
     document.body.insertBefore(d,document.getElementById("rsTabs"));
