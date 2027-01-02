@@ -1,4 +1,4 @@
-const CACHE='rs-v1';
+const CACHE='rs-v2';
 const FILES=['index.html','login.html','styles.css','site.js','appnav.js?v=5','features.js','welcome.jpg','logo.png','baba-saheb-web.jpg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
