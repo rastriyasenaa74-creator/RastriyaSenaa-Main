@@ -1,5 +1,5 @@
 /* Yahan naye Apps Script ka /exec link paste karein */
-const NEWS_URL="PASTE_LINK_HERE";
+const NEWS_URL="https://script.google.com/macros/s/AKfycbzbB_rrFiyGtHRw8WTsJRr4nIo3v5-HjwMQ2WEsT8CibuKBtYWchL-cccOdbk2PZEPURg/exec";
 
 (function(){
   var ready=NEWS_URL.indexOf("https://")===0;
