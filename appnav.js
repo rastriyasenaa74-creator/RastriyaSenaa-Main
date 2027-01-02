@@ -83,6 +83,7 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
         (page==="about.html"?"body>*:not(#rsBar):not(#rsOfficers):not(#rsTabs):not(#rsSplash){display:none!important}":"");
       document.head.appendChild(ps);
     }
+    if(inside())document.body.appendChild(Object.assign(document.createElement("script"),{src:"push.js"}));
     gate();setInterval(gate,600);
 
     var s2=document.createElement("style");
