@@ -181,7 +181,13 @@ main,main .section,main .container{background:transparent!important;color:#1a1a1
         <div class="rs-stat"><div class="rs-stat-top"><span>Approved</span><span class="rs-stat-icon">✓</span></div><div class="rs-stat-number" id="rsApprovedCount">—</div><div class="rs-stat-note">Approved members</div></div>
         <div class="rs-stat"><div class="rs-stat-top"><span>Rejected</span><span class="rs-stat-icon">!</span></div><div class="rs-stat-number" id="rsRejectedCount">—</div><div class="rs-stat-note">Rejected applications</div></div>
       </div>
-      <div class="rs-dashboard-grid">
+      <div class="rs-card" style="margin-top:14px"><h3>नई सूचना डालें</h3>
+<form id="newsForm"><textarea name="text" required maxlength="2000" rows="4" placeholder="संगठन में क्या हुआ? बैठक कहाँ है?" style="width:100%;padding:10px;box-sizing:border-box"></textarea>
+<label style="display:block;margin-top:10px">फोटो (वैकल्पिक)<input type="file" name="photo" accept="image/*" style="display:block;max-width:100%"></label>
+<label style="display:block;margin-top:10px">बैठक की तारीख और समय (वैकल्पिक)<input type="datetime-local" name="meeting" style="display:block;width:100%;padding:8px;box-sizing:border-box"></label>
+<button type="submit" class="btn red" style="margin-top:12px;width:100%">पोस्ट करें</button></form><div id="newsMsg" style="margin:8px 0"></div></div>
+<div id="newsFeed" style="margin-top:14px"></div>
+<div class="rs-dashboard-grid">
         <div class="rs-card"><h3>Application Overview</h3><p>Current status distribution from your member records.</p><div id="rsStatusBars" class="rs-status-bars"><div class="rs-bar-row"><span>Pending</span><div class="rs-bar-track"><i style="width:0%"></i></div><b>—</b></div><div class="rs-bar-row"><span>Approved</span><div class="rs-bar-track"><i style="width:0%"></i></div><b>—</b></div><div class="rs-bar-row"><span>Rejected</span><div class="rs-bar-track"><i style="width:0%"></i></div><b>—</b></div></div></div>
         <div class="rs-card"><h3>Recent Applications</h3><p>Latest applications returned by the existing backend.</p><div class="tablewrap"><table class="table"><thead><tr><th>Name</th><th>Member ID</th><th>Status</th></tr></thead><tbody id="rsRecentRows"><tr><td colspan="3">Login to load applications.</td></tr></tbody></table></div><button type="button" class="btn red" data-rs-view="members" style="margin-top:12px">View All Members →</button></div>
       </div>
@@ -3821,6 +3827,7 @@ document.getElementById("xlButtons").addEventListener("click",async function(e){
 </script>
 <style>
 /* saaf admin panel */
+.rs-welcome,.rs-dashboard-grid,.rs-nav [data-rs-view="posts"],.rs-nav [data-rs-view="settings"],.rs-sidebar .rs-note{display:none!important}
 #editMemberModal h3{color:#111!important}
 body.rs-in>header,body.rs-in>footer,body.rs-in .head:not(.rs-pagehead){display:none!important}
 body.rs-in main,body.rs-in .section,body.rs-in .container{padding-top:0!important;margin-top:0!important}
@@ -3840,18 +3847,6 @@ body.rs-admins #rsMembersView>.rs-pagehead{display:none!important}
  .rs-stats{grid-template-columns:1fr 1fr!important}
  #appTableControls>*{flex:1 1 100%!important}
  #xlButtons{display:grid!important;grid-template-columns:1fr 1fr}#xlButtons strong{grid-column:1/-1}
- #panel .tablewrap{overflow:visible!important;border:0!important}
- #panel table.table,#panel table.table tbody{display:block!important;width:100%!important;min-width:0!important}
- #panel table.table thead{display:none!important}
- #panel table.table tr{display:block;border:1px solid #ddd;border-radius:12px;padding:8px 12px;margin:0 0 12px;background:#fff}
- #panel table.table td{display:flex!important;justify-content:space-between;align-items:center;gap:12px;border:0!important;padding:5px 0!important;text-align:right;white-space:normal!important;word-break:break-word;min-width:0!important}
- #panel table.table td[data-label]::before{content:attr(data-label);color:#777;font-weight:700;text-align:left;flex:0 0 38%}
- #panel table.table td>*{max-width:62%}
- #panel table.table td[data-label="Action"]{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px!important}
- #panel table.table td[data-label="Action"]::before{grid-column:1/-1}
- #panel table.table td[data-label="Action"]>*{max-width:none!important;width:100%!important;margin:0!important;white-space:nowrap;word-break:normal;grid-column:auto}
- #panel table.table td[data-label="Action"]>div{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
- #panel table.table td[data-label="Action"]>div>*{width:100%;margin:0!important;white-space:nowrap;word-break:normal}
  #createAdminForm select{width:100%!important;padding:10px}
 }
 </style>
@@ -3879,5 +3874,6 @@ body.rs-admins #rsMembersView>.rs-pagehead{display:none!important}
   });
 })();
 </script>
+<script src="news.js"></script>
 </body>
 </html>
