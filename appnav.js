@@ -1,5 +1,5 @@
 /* Sirf app ke andar: niche Instagram jaisa tab bar */
-document.head.appendChild(Object.assign(document.createElement("script"),{src:"app.js"}));
+document.head.appendChild(Object.assign(document.createElement("script"),{src:"features.js"}));
 (function(){
   var app=false;
   try{app=sessionStorage.getItem("rsApp")==="1"}catch(e){}
