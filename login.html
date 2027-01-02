@@ -58,9 +58,10 @@ button{border:0;background:#e21b23;color:#fff;padding:13px 20px;border-radius:8p
 <div class="field"><label>Member ID *</label><input name="memberId" required></div>
 <div class="field"><label>Mobile Number *</label><input name="mobile" required></div>
 </div>
-<button type="submit">LOGIN & VIEW ID CARD</button>
+<button type="submit">LOGIN</button>
 <div id="msg" class="msg"></div>
 </form>
+<div id="rsMore" style="display:flex;gap:8px;margin-top:14px"><a href="register.html" style="flex:1;text-align:center;padding:12px;border:2px solid #0145ab;border-radius:8px;color:#0145ab;font-weight:700;text-decoration:none">रजिस्ट्रेशन करें</a><a href="status.html" style="flex:1;text-align:center;padding:12px;border:2px solid #0145ab;border-radius:8px;color:#0145ab;font-weight:700;text-decoration:none">स्थिति देखें</a></div>
 
 <div id="cardArea">
 <div class="mcard print-area"><div class="head"><div class="brand"><img src="logo.png" alt="logo"><div><h1>RastriyaSenaa</h1><p>मानव जन कल्याण समिति</p></div></div><div class="tag">MEMBERSHIP IDENTITY CARD</div></div><div class="photo" id="photo">MEMBER<br>PHOTO</div><div class="body"><img class="mark" src="logo.png" alt=""><div class="name" id="name"></div><div class="post" id="post"></div><div class="id" id="memberIdOut"></div><dl><dt>Father Name</dt><dd id="father"></dd><dt>State</dt><dd id="state"></dd><dt>Mandal</dt><dd id="mandalOut"></dd><dt>District</dt><dd id="district"></dd><dt>Mobile</dt><dd id="mobileOut"></dd></dl></div><div class="tri"></div><div class="foot">JAI BHIM · JAI SAMVIDHAN</div></div>
@@ -70,7 +71,7 @@ button{border:0;background:#e21b23;color:#fff;padding:13px 20px;border-radius:8p
 </div>
 
 <script src="idcard.js"></script>
-<script src="appnav.js"></script>
+<script src="appnav.js?v=5"></script>
 <script>
 /* Google Apps Script Web App */
 const API_URL="https://script.google.com/macros/s/AKfycbzz4mI4hYFRzBN7R6p95GQVwzeX_qhWwhByIhOsT_n9ZiG5m4rGqQvDHs8fhgKeEcuI2g/exec";
