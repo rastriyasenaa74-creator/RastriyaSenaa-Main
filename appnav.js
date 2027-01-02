@@ -19,16 +19,19 @@ document.head.appendChild(Object.assign(document.createElement("script"),{src:"f
   function splash(){
     try{if(sessionStorage.getItem("rsWelcome"))return;sessionStorage.setItem("rsWelcome","1")}catch(e){}
     var st=document.createElement("style");
-    st.textContent="@keyframes rsPhoto{from{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.08)}to{transform:scale(1)}}@keyframes rsLogo{from{opacity:0;transform:translateY(60px) rotate(-180deg) scale(.4)}to{opacity:1;transform:none}}@keyframes rsUp{from{opacity:0;transform:translateY(34px);letter-spacing:10px}to{opacity:1;transform:none;letter-spacing:1px}}@keyframes rsRing{from{transform:scale(.85);opacity:.8}to{transform:scale(1.6);opacity:0}}"+
-      "#rsSplash{position:fixed;inset:0;z-index:99999;overflow:hidden;background:radial-gradient(circle at 50% 32%,#1a6be0,#0145ab 55%,#00205c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s;font-family:Arial,sans-serif}"+
-      "#rsSplash .p{position:relative;width:min(48vw,200px);aspect-ratio:1;animation:rsPhoto 2s ease-out both}#rsSplash .p img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:5px solid #f4bd22;box-sizing:border-box}"+
-      "#rsSplash .p i{position:absolute;inset:0;border-radius:50%;border:3px solid #f4bd22;animation:rsRing 2.4s 1.8s ease-out infinite}#rsSplash .p i+i{animation-delay:3s}"+
-      "#rsSplash .l{width:min(30vw,120px);animation:rsLogo 1.8s 1.6s ease-out both}#rsSplash b{color:#fff;font-size:30px;text-shadow:0 3px 10px #0006;animation:rsUp 1.3s 3s ease-out both}#rsSplash b+b{color:#f4bd22;margin-top:-8px;animation-delay:3.9s}#rsSplash em{color:#fff;font-style:normal;font-size:19px;font-weight:700;animation:rsUp 1.3s 4.8s ease-out both}";
+    st.textContent="@keyframes rsZoom{from{opacity:0;transform:scale(1.18)}25%{opacity:1}to{opacity:1;transform:scale(1)}}@keyframes rsUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes rsLine{from{width:0}to{width:150px}}"+
+      "#rsSplash{position:fixed;inset:0;z-index:99999;overflow:hidden;background:#021b52;display:flex;flex-direction:column;align-items:center;transition:opacity .7s;font-family:Arial,sans-serif;text-align:center}"+
+      "#rsSplash .p{position:relative;width:100%;max-width:520px;max-height:62vh;aspect-ratio:1;overflow:hidden}#rsSplash .p img{width:100%;height:100%;object-fit:cover;object-position:top;animation:rsZoom 3.5s ease-out both}"+
+      "#rsSplash .p:after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:30%;background:linear-gradient(transparent,#021b52)}"+
+      "#rsSplash .l{position:relative;width:96px;margin-top:-52px;animation:rsUp 1s 1.6s ease-out both}#rsSplash b{color:#fff;font-size:28px;margin-top:14px;animation:rsUp 1s 2.4s ease-out both}"+
+      "#rsSplash hr{border:0;height:3px;margin:12px 0;background:#f4bd22;animation:rsLine 1s 3.2s ease-out both}#rsSplash em{color:#f4bd22;font-style:normal;font-weight:700;font-size:17px;animation:rsUp 1s 3.6s ease-out both}#rsSplash small{color:#cfe0ff;font-size:13px;margin-top:8px;animation:rsUp 1s 4.2s ease-out both}";
     document.head.appendChild(st);
     var d=document.createElement("div");d.id="rsSplash";
-    d.innerHTML='<div class="p"><i></i><i></i><img src="baba-saheb-web.jpg" alt="डॉ. भीमराव आंबेडकर"></div><img class="l" src="logo.png" alt="RastriyaSenaa"><b>जय भीम</b><b>जय संविधान</b><em>RastriyaSenaa में आपका स्वागत है</em>';
-    document.body.appendChild(d);
-    setTimeout(function(){d.style.opacity=0;setTimeout(function(){d.remove()},500)},7000);
+    d.innerHTML='<div class="p"><img src="welcome.jpg" alt=""></div><img class="l" src="logo.png" alt="RastriyaSenaa"><b>जय भीम · जय संविधान</b><hr><em>RastriyaSenaa में आपका स्वागत है</em><small>मानव जन कल्याण समिति</small>';
+    /* photo load hone ke baad hi animation shuru ho */
+    var pre=new Image(),shown=false;
+    function show(){if(shown)return;shown=true;document.body.appendChild(d);setTimeout(function(){d.style.opacity=0;setTimeout(function(){d.remove()},700)},6500)}
+    pre.onload=pre.onerror=show;pre.src="welcome.jpg";setTimeout(show,2500);
   }
   function build(){
     var old=document.getElementById("splash");if(old)old.remove();
